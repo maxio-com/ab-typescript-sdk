@@ -37,6 +37,7 @@ import { boolean, number, optional, string } from '../schema.js';
 import { BaseController } from './baseController.js';
 import { ApiError } from '@apimatic/core';
 import { EventBasedBillingListSegmentsErrorsError } from '../errors/eventBasedBillingListSegmentsErrorsError.js';
+import { EventBasedBillingSegmentError } from '../errors/eventBasedBillingSegmentError.js';
 import { EventBasedBillingSegmentWriteErrorResponseError } from '../errors/eventBasedBillingSegmentWriteErrorResponseError.js';
 import { SegmentPricePointErrorsError } from '../errors/segmentPricePointErrorsError.js';
 
@@ -308,7 +309,7 @@ export class EventsBasedBillingSegmentsController extends BaseController {
     req.throwOn(404, ApiError, true, "Not Found:'{$response.body}'");
     req.throwOn(
       422,
-      ApiError,
+      EventBasedBillingSegmentError,
       true,
       "HTTP Response Not OK. Status code: {$statusCode}. Response: '{$response.body}'."
     );
@@ -358,7 +359,7 @@ export class EventsBasedBillingSegmentsController extends BaseController {
     req.throwOn(404, ApiError, true, "Not Found:'{$response.body}'");
     req.throwOn(
       422,
-      ApiError,
+      EventBasedBillingSegmentError,
       true,
       "HTTP Response Not OK. Status code: {$statusCode}. Response: '{$response.body}'."
     );

@@ -67,6 +67,7 @@ export * from './errors/errorArrayMapResponseError.js';
 export * from './errors/errorListResponseError.js';
 export * from './errors/errorStringMapResponseError.js';
 export * from './errors/eventBasedBillingListSegmentsErrorsError.js';
+export * from './errors/eventBasedBillingSegmentError.js';
 export * from './errors/eventBasedBillingSegmentWriteErrorResponseError.js';
 export * from './errors/productPricePointErrorResponseError.js';
 export * from './errors/proformaBadRequestErrorResponseError.js';
@@ -326,6 +327,7 @@ export { EntitlementPeriodicityUnit } from './models/entitlementPeriodicityUnit.
 export { EntityIdentifierKind } from './models/entityIdentifierKind.js';
 export type { Errors } from './models/errors.js';
 export type { Event } from './models/event.js';
+export type { EventBasedBillingSegmentError } from './models/eventBasedBillingSegmentError.js';
 export { EventKey } from './models/eventKey.js';
 export type { EventResponse } from './models/eventResponse.js';
 export { ExpirationIntervalUnit } from './models/expirationIntervalUnit.js';
