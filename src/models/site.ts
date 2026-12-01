@@ -56,6 +56,12 @@ export interface Site {
   /** Whether the Billing Portal is enabled for this site. */
   portalEnabled?: boolean;
   test?: boolean;
+  /** Whether Entitlements is enabled for this site. */
+  entitlementsEnabled?: boolean;
+  /** Whether Wallets is enabled for this site. */
+  walletsEnabled?: boolean;
+  /** Payment types accepted by this site, such as `credit_card` or `bank_account`. The array is empty if no supported payment type is available. */
+  acceptedPaymentTypes?: string[];
   [key: string]: unknown;
 }
 
@@ -104,5 +110,8 @@ export const siteSchema: Schema<Site> = lazy(() =>
     ],
     portalEnabled: ['portal_enabled', optional(boolean())],
     test: ['test', optional(boolean())],
+    entitlementsEnabled: ['entitlements_enabled', optional(boolean())],
+    walletsEnabled: ['wallets_enabled', optional(boolean())],
+    acceptedPaymentTypes: ['accepted_payment_types', optional(array(string()))],
   })
 );

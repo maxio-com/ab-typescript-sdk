@@ -45,6 +45,9 @@
 | `defaultAutoRenewalProfileId` | `number \| null \| undefined` | Optional | The default auto-renewal profile ID for the customer |
 | `maxioid` | `string \| null \| undefined` | Optional | The Maxio-generated unique identifier for the customer. |
 | `brandingThemeId` | `number \| null \| undefined` | Optional | The ID of the Branding Theme assigned to this customer as the customer's default Branding Theme. This customer-level Branding Theme is used when a subscription does not have its own subscription-level Branding Theme.  Available only when Branding Themes are enabled for the site. |
+| `electronicAddressKind` | `string \| null \| undefined` | Optional | The kind of electronic address held by the customer, such as `ovt_fi` or `addressing_line_fr`. Returned as `null` when the customer has no electronic address. |
+| `electronicAddressValue` | `string \| null \| undefined` | Optional | The customer's electronic address identifier value. Returned as `null` when the customer has no electronic address. |
+| `autopayEnrollment` | `string \| null \| undefined` | Optional | The customer's autopay enrollment mode: `disabled`, `manual_enroll`, or `auto_enroll`. Returned as `null` when no mode is set. This field is omitted on sites without invoice-centric billing. |
 
 ## Example
 

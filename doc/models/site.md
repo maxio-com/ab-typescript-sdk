@@ -31,6 +31,9 @@
 | `planlessSubscriptionsEnabled` | `boolean \| undefined` | Optional | Indicates whether the site allows subscriptions without a plan. |
 | `portalEnabled` | `boolean \| undefined` | Optional | Whether the Billing Portal is enabled for this site. |
 | `test` | `boolean \| undefined` | Optional | - |
+| `entitlementsEnabled` | `boolean \| undefined` | Optional | Whether Entitlements is enabled for this site. |
+| `walletsEnabled` | `boolean \| undefined` | Optional | Whether Wallets is enabled for this site. |
+| `acceptedPaymentTypes` | `string[] \| undefined` | Optional | Payment types accepted by this site, such as `credit_card` or `bank_account`. The array is empty if no supported payment type is available. |
 
 ## Example
 

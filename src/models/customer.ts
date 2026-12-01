@@ -90,6 +90,12 @@ export interface Customer {
   maxioid?: string | null;
   /** The ID of the Branding Theme assigned to this customer as the customer's default Branding Theme. This customer-level Branding Theme is used when a subscription does not have its own subscription-level Branding Theme.  Available only when Branding Themes are enabled for the site. */
   brandingThemeId?: number | null;
+  /** The kind of electronic address held by the customer, such as `ovt_fi` or `addressing_line_fr`. Returned as `null` when the customer has no electronic address. */
+  electronicAddressKind?: string | null;
+  /** The customer's electronic address identifier value. Returned as `null` when the customer has no electronic address. */
+  electronicAddressValue?: string | null;
+  /** The customer's autopay enrollment mode: `disabled`, `manual_enroll`, or `auto_enroll`. Returned as `null` when no mode is set. This field is omitted on sites without invoice-centric billing. */
+  autopayEnrollment?: string | null;
   [key: string]: unknown;
 }
 
@@ -151,4 +157,13 @@ export const customerSchema: Schema<Customer> = expandoObject({
   ],
   maxioid: ['maxioid', optional(nullable(string()))],
   brandingThemeId: ['branding_theme_id', optional(nullable(number()))],
+  electronicAddressKind: [
+    'electronic_address_kind',
+    optional(nullable(string())),
+  ],
+  electronicAddressValue: [
+    'electronic_address_value',
+    optional(nullable(string())),
+  ],
+  autopayEnrollment: ['autopay_enrollment', optional(nullable(string()))],
 });
