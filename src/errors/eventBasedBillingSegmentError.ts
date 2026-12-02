@@ -5,12 +5,13 @@
  */
 
 import { ApiError } from '../core.js';
+import { EventBasedBillingSegmentErrorDetails } from '../models/eventBasedBillingSegmentErrorDetails.js';
 
 /**
  * Creates an instance of EventBasedBillingSegment
  */
 interface EventBasedBillingSegment {
-  errors: EventBasedBillingSegmentError;
+  errors: EventBasedBillingSegmentErrorDetails;
   [key: string]: unknown;
 }
 

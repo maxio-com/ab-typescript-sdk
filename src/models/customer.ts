@@ -13,6 +13,10 @@ import {
   Schema,
   string,
 } from '../schema.js';
+import {
+  EntityIdentifierKind,
+  entityIdentifierKindSchema,
+} from './entityIdentifierKind.js';
 
 export interface Customer {
   /** The first name of the customer */
@@ -63,8 +67,14 @@ export interface Customer {
   taxExempt?: boolean;
   /** Whether surcharging is enabled for the customer. Only included on sites where surcharging control is enabled. */
   surcharging?: boolean;
-  /** The VAT business identification number for the customer. This number is used to determine VAT tax opt out rules. It is not validated when added or updated on a customer record. Instead, it is validated via VIES before calculating taxes. Only valid business identification numbers will allow for VAT opt out. */
+  /** The VAT business identification number for the customer. This number is used to determine VAT tax opt out rules. It is not validated when added or updated on a customer record. Instead, it is validated via VIES before calculating taxes. Only valid business identification numbers will allow for VAT opt out. When the customer holds an entity identifier, this field returns that identifier's value, whatever its kind. */
   vatNumber?: string | null;
+  /** The two-letter ISO 3166-1 country code that qualifies the customer's VAT number. Set to `null` when an identifier is stored through `entity_identifier_kind` for a kind that is not tied to a VAT country, meaning `company_reg`, `gln`, `duns`, or `lei`. */
+  vatCountry?: string | null;
+  /** The kind of tax or business identifier held by the customer. Returned as `null` when the customer has no entity identifier, including a legacy customer whose `vat_number` predates entity identifiers. */
+  entityIdentifierKind?: EntityIdentifierKind | null;
+  /** The value of the customer's tax or business identifier. Returned as `null` when the customer has no entity identifier. */
+  entityIdentifierValue?: string | null;
   /** The parent ID in Chargify if applicable. Parent is another Customer object. */
   parentId?: number | null;
   /** The locale for the customer to identify language-region */
@@ -80,6 +90,12 @@ export interface Customer {
   maxioid?: string | null;
   /** The ID of the Branding Theme assigned to this customer as the customer's default Branding Theme. This customer-level Branding Theme is used when a subscription does not have its own subscription-level Branding Theme.  Available only when Branding Themes are enabled for the site. */
   brandingThemeId?: number | null;
+  /** The kind of electronic address held by the customer, such as `ovt_fi` or `addressing_line_fr`. Returned as `null` when the customer has no electronic address. */
+  electronicAddressKind?: string | null;
+  /** The customer's electronic address identifier value. Returned as `null` when the customer has no electronic address. */
+  electronicAddressValue?: string | null;
+  /** The customer's autopay enrollment mode: `disabled`, `manual_enroll`, or `auto_enroll`. Returned as `null` when no mode is set. This field is omitted on sites without invoice-centric billing. */
+  autopayEnrollment?: string | null;
   [key: string]: unknown;
 }
 
@@ -118,6 +134,15 @@ export const customerSchema: Schema<Customer> = expandoObject({
   taxExempt: ['tax_exempt', optional(boolean())],
   surcharging: ['surcharging', optional(boolean())],
   vatNumber: ['vat_number', optional(nullable(string()))],
+  vatCountry: ['vat_country', optional(nullable(string()))],
+  entityIdentifierKind: [
+    'entity_identifier_kind',
+    optional(nullable(entityIdentifierKindSchema)),
+  ],
+  entityIdentifierValue: [
+    'entity_identifier_value',
+    optional(nullable(string())),
+  ],
   parentId: ['parent_id', optional(nullable(number()))],
   locale: ['locale', optional(nullable(string()))],
   defaultSubscriptionGroupUid: [
@@ -132,4 +157,13 @@ export const customerSchema: Schema<Customer> = expandoObject({
   ],
   maxioid: ['maxioid', optional(nullable(string()))],
   brandingThemeId: ['branding_theme_id', optional(nullable(number()))],
+  electronicAddressKind: [
+    'electronic_address_kind',
+    optional(nullable(string())),
+  ],
+  electronicAddressValue: [
+    'electronic_address_value',
+    optional(nullable(string())),
+  ],
+  autopayEnrollment: ['autopay_enrollment', optional(nullable(string()))],
 });

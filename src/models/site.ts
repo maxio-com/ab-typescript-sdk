@@ -49,9 +49,19 @@ export interface Site {
   multiFrequencyEnabled?: boolean;
   /** Whether the auto-renewals feature is enabled for this site. */
   autoRenewalsEnabled?: boolean;
+  /** Indicates whether the site has list vs sales pricing enabled. */
+  listPricingEnabled?: boolean;
+  /** Indicates whether the site allows subscriptions without a plan. */
+  planlessSubscriptionsEnabled?: boolean;
   /** Whether the Billing Portal is enabled for this site. */
   portalEnabled?: boolean;
   test?: boolean;
+  /** Whether Entitlements is enabled for this site. */
+  entitlementsEnabled?: boolean;
+  /** Whether Wallets is enabled for this site. */
+  walletsEnabled?: boolean;
+  /** Payment types accepted by this site, such as `credit_card` or `bank_account`. The array is empty if no supported payment type is available. */
+  acceptedPaymentTypes?: string[];
   [key: string]: unknown;
 }
 
@@ -93,7 +103,15 @@ export const siteSchema: Schema<Site> = lazy(() =>
     netTerms: ['net_terms', optional(netTermsSchema)],
     multiFrequencyEnabled: ['multi_frequency_enabled', optional(boolean())],
     autoRenewalsEnabled: ['auto_renewals_enabled', optional(boolean())],
+    listPricingEnabled: ['list_pricing_enabled', optional(boolean())],
+    planlessSubscriptionsEnabled: [
+      'planless_subscriptions_enabled',
+      optional(boolean()),
+    ],
     portalEnabled: ['portal_enabled', optional(boolean())],
     test: ['test', optional(boolean())],
+    entitlementsEnabled: ['entitlements_enabled', optional(boolean())],
+    walletsEnabled: ['wallets_enabled', optional(boolean())],
+    acceptedPaymentTypes: ['accepted_payment_types', optional(array(string()))],
   })
 );
